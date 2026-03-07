@@ -85,3 +85,9 @@ Affected Parameters:
             f"<li>{p['param']}: {p['value']} ({p.get('range', 'N/A')})</li>"
             for p in params
         ])
+
+
+def get_alert_manager():
+    """Return a configured EmailAlertManager instance."""
+    from config.config import SMTP_SERVER, SMTP_PORT, EMAIL_SENDER, EMAIL_PASSWORD
+    return EmailAlertManager(SMTP_SERVER, SMTP_PORT, EMAIL_SENDER, EMAIL_PASSWORD)

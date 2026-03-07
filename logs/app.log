@@ -4,3 +4,15 @@
 2026-03-07 14:49:17.217 | ERROR    | __main__:main:111 - Error: NoBrokersAvailable
 2026-03-07 14:51:21.290 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000
 2026-03-07 14:51:22.326 | ERROR    | __main__:main:111 - Error: NoBrokersAvailable
+2026-03-07 14:55:07.163 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000
+2026-03-07 14:55:08.125 | ERROR    | __main__:main:111 - Error: NoBrokersAvailable
+2026-03-07 15:00:09.700 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000
+2026-03-07 15:00:11.305 | ERROR    | __main__:main:111 - Error: NoBrokersAvailable
+2026-03-07 15:09:23.651 | ERROR    | __main__:main:247 - Consumer error: KafkaConfigurationError: Unrecognized configs: {'conn_timeout_ms'}
+2026-03-07 15:10:12.108 | ERROR    | __main__:main:242 - Kafka broker not available: NoBrokersAvailable
+2026-03-07 15:11:05.743 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000
+2026-03-07 15:11:06.684 | ERROR    | __main__:main:111 - Error: NoBrokersAvailable
+2026-03-07 15:11:17.928 | ERROR    | __main__:main:242 - Kafka broker not available: NoBrokersAvailable
+2026-03-07 15:15:28.710 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000
+2026-03-07 15:15:56.845 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000
+2026-03-07 15:16:41.897 | INFO     | __main__:main:463 - 🚀 Starting Flask API server on 0.0.0.0:5000

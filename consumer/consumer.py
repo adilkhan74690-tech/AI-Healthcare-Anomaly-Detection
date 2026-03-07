@@ -11,7 +11,17 @@ from datetime import datetime
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from kafka import KafkaConsumer
+
+# Kafka may not be installed in demo environments
+try:
+    from kafka import KafkaConsumer
+    from kafka.errors import NoBrokersAvailable
+    KAFKA_AVAILABLE = True
+except ImportError:
+    KafkaConsumer = None
+    NoBrokersAvailable = Exception
+    KAFKA_AVAILABLE = False
+
 from config.config import KAFKA_BOOTSTRAP_SERVERS, KAFKA_TOPIC_VITALS, ANOMALY_THRESHOLD, ALERT_THRESHOLDS
 from database.models import init_db, VitalSigns, AnomalyAlert
 from models.anomaly_model import create_default_model, AnomalyDetectionModel
@@ -168,16 +178,18 @@ class AnomalyDetectionConsumer:
 
 def main():
     """Main consumer loop"""
+    if not KAFKA_AVAILABLE:
+        logger.warning("Kafka not available; consumer will run in offline demo mode and exit.")
+        return
     try:
+        # attempt to connect to Kafka
         consumer = KafkaConsumer(
             KAFKA_TOPIC_VITALS,
             bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS,
             auto_offset_reset='latest',
             enable_auto_commit=True,
             group_id='anomaly_detection_group',
-            value_deserializer=lambda m: json.loads(m.decode('utf-8')),
-            session_timeout_ms=30000,
-            conn_timeout_ms=10000
+            value_deserializer=lambda m: json.loads(m.decode('utf-8'))
         )
         
         detector = AnomalyDetectionConsumer()
@@ -226,6 +238,8 @@ def main():
             except Exception as e:
                 logger.error(f"Error processing message: {e}")
     
+    except NoBrokersAvailable as e:
+        logger.error(f"Kafka broker not available: {e}")
     except KeyboardInterrupt:
         logger.info("\n📴 Consumer stopped by user")
     except Exception as e:

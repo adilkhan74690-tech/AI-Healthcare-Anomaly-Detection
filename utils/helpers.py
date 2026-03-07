@@ -35,6 +35,9 @@ def calculate_severity(score):
     else:
         return "CRITICAL", "Red"
 
+# alias for legacy consumer naming
+calculate_severity_score = calculate_severity
+
 def get_anomalies(data, thresholds):
     result = []
     for param, value in data.items():
@@ -48,3 +51,13 @@ def get_anomalies(data, thresholds):
                     'status': 'HIGH' if value > max_v else 'LOW'
                 })
     return result
+
+# backward compatibility alias
+get_affected_parameters = get_anomalies
+
+# simple explainer placeholder
+def AnomalyExplainer(score, params):
+    """Return textual explanation for an anomaly."""
+    parts = [f"{p['param']} {p['status']} ({p['value']})" for p in params]
+    return f"Score={score:.2f}. " + ", ".join(parts)
+
